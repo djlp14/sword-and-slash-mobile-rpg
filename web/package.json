@@ -1,0 +1,17 @@
+{
+  "name": "bladebound-web",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild src/cloud.js --bundle --minify --format=iife --target=es2019 --outfile=public/cloud.js",
+    "deploy": "npm run build && firebase deploy"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^10.14.1"
+  },
+  "private": true
+}

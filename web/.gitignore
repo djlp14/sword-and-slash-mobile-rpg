@@ -1,0 +1,7 @@
+node_modules/
+.firebase/
+public/cloud.js
+*.p8
+.env
+.env.*
+*.log
