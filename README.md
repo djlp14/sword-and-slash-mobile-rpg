@@ -24,11 +24,17 @@ An original 8-bit pixel action RPG for phones and desktop browsers. Each version
 | Folder | Runs where | Sign-in and saving |
 |---|---|---|
 | [`artifact/`](artifact/) | As a Claude artifact | Guest mode saves on the device. Signing in uses the player's Claude account and saves to Claude's storage. |
-| [`web/`](web/) | On your own website (Firebase Hosting) | Guest mode, **Sign in with Google** and **Sign in with Apple**, with cloud saves in Firestore. See [`web/SETUP.md`](web/SETUP.md). |
+| [`web/`](web/) | On your own website: GitHub Pages or Firebase Hosting | Guest mode, **Sign in with Google** and **Sign in with Apple**, with cloud saves in Firestore. See [`web/SETUP.md`](web/SETUP.md). |
 
 To play locally, open either `index.html` in a browser. Guest mode works offline. Sign-in only works where each version is meant to run.
 
-## Building and uploading the web version
+## GitHub Pages
+
+Every push to `main` that changes `web/` builds the web version and publishes it to **https://djlp14.github.io/sword-and-slash-mobile-rpg/** through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). You can also start it by hand from the Actions tab.
+
+Before the first run, turn Pages on once under **Settings → Pages → Source: GitHub Actions**. Guest mode works straight away. For Google and Apple sign-in, follow the GitHub Pages section of [`web/SETUP.md`](web/SETUP.md).
+
+## Building and uploading the web version to Firebase Hosting
 
 ```bash
 cd web

@@ -111,6 +111,25 @@ Then open `https://YOUR-PROJECT-ID.web.app` on your phone or computer.
 
 To update the game later, edit the files and run `npm run deploy` again.
 
+## Alternative: host on GitHub Pages
+
+The repository has a workflow, `.github/workflows/pages.yml`, that builds `web/` and publishes it to GitHub Pages every time something in `web/` changes on `main`. The game is then at:
+
+`https://djlp14.github.io/sword-and-slash-mobile-rpg/`
+
+Firebase still handles sign-in and saves. Only the website files are hosted by GitHub instead of Firebase Hosting. Do steps 1–5 above first, with these changes:
+
+1. **Turn on Pages, once.** In the repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. Then open **Actions → Deploy web version to GitHub Pages → Run workflow**, or push a change to `web/`.
+2. **Use `YOUR-PROJECT-ID.firebaseapp.com` as `authDomain`**, not `web.app`. GitHub Pages can't serve Firebase's sign-in page, so it has to stay on Firebase's own domain.
+3. **Give the workflow your Firebase settings.** Use one of these:
+   - Edit `web/public/firebase-config.js` and commit it, or
+   - Leave that file alone and add these as repository **variables**, under **Settings → Secrets and variables → Actions → Variables**: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID`. The workflow writes the file from them each time it builds. Use variables, not secrets, because these values end up in the public website anyway.
+4. **Firebase → Authentication → Settings → Authorized domains:** add `djlp14.github.io`.
+5. **Apple → your Services ID → Configure:** add `djlp14.github.io` under **Domains**. The **Return URL** stays `https://YOUR-PROJECT-ID.firebaseapp.com/__/auth/handler`.
+6. **Upload the database rules** once from your computer, because GitHub doesn't do this: `firebase deploy --only firestore:rules`
+
+**Known limitation on Safari and iPhone:** the game signs in with a pop-up window, which works. If a browser blocks the pop-up, the game falls back to a full-page redirect. On GitHub Pages, Safari's privacy rules can make that redirect fail, because the sign-in page is on a different domain from the game. If iPhone players report sign-in problems, Firebase Hosting (step 7) avoids this.
+
 ## How saving works
 
 - **Guest:** saves only in the browser on that device.
@@ -124,7 +143,9 @@ To update the game later, edit the files and run `npm run deploy` again.
 |---|---|
 | "Cloud sign-in is not set up yet" | `public/firebase-config.js` still has the placeholder values (step 3). |
 | "This sign-in method is not turned on in Firebase yet" | Enable Google or Apple in Authentication → Sign-in method (steps 4–5). |
-| "This website is not on the Firebase authorized domains list" | Add the domain you're opening the game from (step 6). |
+| "This website is not on the Firebase authorized domains list" | Add the domain you're opening the game from (step 6, or `djlp14.github.io` for GitHub Pages). |
+| The Pages workflow fails at "Write Firebase settings" | Some `FIREBASE_*` variables are missing. The log names which ones. |
+| The Pages workflow fails at "deploy" with a 404 | Pages isn't turned on yet: Settings → Pages → Source: GitHub Actions. |
 | Apple shows "invalid_request" or "invalid client" | The Services ID, domain or return URL in Apple doesn't exactly match step 5. Watch for typos and a missing `https://`. |
 | "This email already uses the other sign-in button" | That email first signed in with the other provider. Use the same button as before. |
 
